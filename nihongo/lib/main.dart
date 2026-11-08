@@ -13,7 +13,13 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // 2. Khởi tạo Firebase Authentication và Services
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+  } catch (e) {
+    debugPrint('Firebase init warning: $e');
+  }
 
   // 3. Tự động kiểm tra và chuyển Backend URL phù hợp với máy thật (USB/WiFi) hoặc máy ảo
   unawaited(ApiConfig.detectWorkingBaseUrl());

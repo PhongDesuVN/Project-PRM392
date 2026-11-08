@@ -55,9 +55,10 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyDaZh44nqLz7yTBUpjgS44uXKKQJL18XFw',
-    appId: '1:854802733120:ios:nihongo',
+    appId: '1:854802733120:ios:b66ae112b94aa290b727a5',
     messagingSenderId: '854802733120',
     projectId: 'nihon-ddea7',
     storageBucket: 'nihon-ddea7.firebasestorage.app',
+    iosBundleId: 'com.example.nihongo',
   );
 }

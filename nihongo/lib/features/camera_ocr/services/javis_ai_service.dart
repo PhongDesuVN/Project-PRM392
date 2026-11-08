@@ -11,8 +11,8 @@ class JavisAiService {
   /// rồi dán nối tiếp vào danh sách dưới đây.
   /// Khi Key đang dùng hết lượt miễn phí trong ngày (429) hoặc lỗi key, App tự nhảy sang Key tiếp theo!
   static const List<String> geminiApiKeys = [
-    'AQ.Ab8RN6KnH9R5g5OUKlUc5cJA8Hldnl4KOcej6_7Q1PR8TISY7Q', // Key 1 (Chính)
-    'AQ.Ab8RN6IGKhFR4ZkucX4whfTCWFRk2yjlEJ8d7HAbAs3LmOOPxg', // Key 2 (Dự phòng - Gmail 2)
+    'AQ.Ab8RN6LYb6i8S0AinoZl2U3t1W1USEoPyUtI8F_CIjMgYi2zDQ', // Key 1 (Chính)
+    'AQ.Ab8RN6I4_9NrxyZK95GTYH2Lbbymw4F41Ttm621s0rxcA2iI0w', // Key 2 (Dự phòng - Gmail 2)
     // 'AIzaSy..._KEY_DU_PHONG_3', // Bỏ dấu // ở đầu dòng và dán Key thứ 3 vào đây
   ];
 
@@ -182,7 +182,10 @@ Chỉ trả về duy nhất chuỗi JSON hợp lệ theo cấu trúc mẫu sau (
           if (errString.contains('401') ||
               errString.contains('403') ||
               errString.contains('api_key_invalid') ||
+              errString.contains('api key not valid') ||
+              errString.contains('unauthenticated') ||
               errString.contains('permission_denied') ||
+              errString.contains('permission denied') ||
               errString.contains('429') ||
               errString.contains('resource_exhausted') ||
               errString.contains('quota')) {

@@ -96,7 +96,10 @@ $text
           if (errorStr.contains('401') ||
               errorStr.contains('403') ||
               errorStr.contains('api_key_invalid') ||
+              errorStr.contains('api key not valid') ||
+              errorStr.contains('unauthenticated') ||
               errorStr.contains('permission_denied') ||
+              errorStr.contains('permission denied') ||
               errorStr.contains('429') ||
               errorStr.contains('resource_exhausted') ||
               errorStr.contains('quota')) {
